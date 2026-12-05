@@ -1,0 +1,911 @@
+{
+  "categories": {
+    "police_force": [
+      {
+        "value": "1",
+        "count": 66901
+      },
+      {
+        "value": "20",
+        "count": 14253
+      },
+      {
+        "value": "13",
+        "count": 12704
+      },
+      {
+        "value": "99",
+        "count": 12524
+      },
+      {
+        "value": "46",
+        "count": 11223
+      },
+      {
+        "value": "47",
+        "count": 10520
+      },
+      {
+        "value": "44",
+        "count": 10265
+      },
+      {
+        "value": "43",
+        "count": 9080
+      },
+      {
+        "value": "42",
+        "count": 8552
+      },
+      {
+        "value": "50",
+        "count": 8378
+      },
+      {
+        "value": "4",
+        "count": 8255
+      },
+      {
+        "value": "6",
+        "count": 8127
+      },
+      {
+        "value": "45",
+        "count": 7977
+      },
+      {
+        "value": "52",
+        "count": 7185
+      },
+      {
+        "value": "14",
+        "count": 6332
+      },
+      {
+        "value": "5",
+        "count": 6295
+      },
+      {
+        "value": "31",
+        "count": 5980
+      },
+      {
+        "value": "16",
+        "count": 5784
+      },
+      {
+        "value": "10",
+        "count": 5608
+      },
+      {
+        "value": "30",
+        "count": 5396
+      },
+      {
+        "value": "41",
+        "count": 5240
+      },
+      {
+        "value": "32",
+        "count": 5053
+      },
+      {
+        "value": "7",
+        "count": 4693
+      },
+      {
+        "value": "22",
+        "count": 4646
+      },
+      {
+        "value": "36",
+        "count": 4518
+      },
+      {
+        "value": "35",
+        "count": 4376
+      },
+      {
+        "value": "55",
+        "count": 4229
+      },
+      {
+        "value": "54",
+        "count": 3995
+      },
+      {
+        "value": "12",
+        "count": 3952
+      },
+      {
+        "value": "40",
+        "count": 3754
+      },
+      {
+        "value": "34",
+        "count": 3702
+      },
+      {
+        "value": "33",
+        "count": 3506
+      },
+      {
+        "value": "37",
+        "count": 3234
+      },
+      {
+        "value": "53",
+        "count": 3036
+      },
+      {
+        "value": "63",
+        "count": 3025
+      },
+      {
+        "value": "23",
+        "count": 2951
+      },
+      {
+        "value": "21",
+        "count": 2886
+      },
+      {
+        "value": "62",
+        "count": 2695
+      },
+      {
+        "value": "3",
+        "count": 2511
+      },
+      {
+        "value": "60",
+        "count": 2097
+      },
+      {
+        "value": "17",
+        "count": 1781
+      },
+      {
+        "value": "11",
+        "count": 1763
+      },
+      {
+        "value": "61",
+        "count": 1658
+      },
+      {
+        "value": "48",
+        "count": 515
+      }
+    ],
+    "day_of_week": [
+      {
+        "value": "6",
+        "count": 51469
+      },
+      {
+        "value": "5",
+        "count": 47514
+      },
+      {
+        "value": "4",
+        "count": 46396
+      },
+      {
+        "value": "3",
+        "count": 45341
+      },
+      {
+        "value": "7",
+        "count": 42959
+      },
+      {
+        "value": "2",
+        "count": 42390
+      },
+      {
+        "value": "1",
+        "count": 35086
+      }
+    ],
+    "first_road_class": [
+      {
+        "value": "3",
+        "count": 136940
+      },
+      {
+        "value": "6",
+        "count": 111696
+      },
+      {
+        "value": "4",
+        "count": 38861
+      },
+      {
+        "value": "5",
+        "count": 13609
+      },
+      {
+        "value": "1",
+        "count": 9291
+      },
+      {
+        "value": "2",
+        "count": 758
+      }
+    ],
+    "road_type": [
+      {
+        "value": "6.0",
+        "count": 225834
+      },
+      {
+        "value": "3.0",
+        "count": 46205
+      },
+      {
+        "value": "1.0",
+        "count": 18435
+      },
+      {
+        "value": "Missing",
+        "count": 8499
+      },
+      {
+        "value": "2.0",
+        "count": 6852
+      },
+      {
+        "value": "7.0",
+        "count": 5330
+      }
+    ],
+    "speed_limit": [
+      {
+        "value": "30.0",
+        "count": 161746
+      },
+      {
+        "value": "20.0",
+        "count": 53270
+      },
+      {
+        "value": "60.0",
+        "count": 38032
+      },
+      {
+        "value": "40.0",
+        "count": 27261
+      },
+      {
+        "value": "70.0",
+        "count": 17026
+      },
+      {
+        "value": "50.0",
+        "count": 13817
+      }
+    ],
+    "junction_detail_historic": [
+      {
+        "value": "0.0",
+        "count": 100105
+      },
+      {
+        "value": "3.0",
+        "count": 72365
+      },
+      {
+        "value": "Missing",
+        "count": 65767
+      },
+      {
+        "value": "6.0",
+        "count": 23586
+      },
+      {
+        "value": "1.0",
+        "count": 18784
+      },
+      {
+        "value": "9.0",
+        "count": 13789
+      },
+      {
+        "value": "8.0",
+        "count": 5850
+      },
+      {
+        "value": "7.0",
+        "count": 4131
+      },
+      {
+        "value": "2.0",
+        "count": 3871
+      },
+      {
+        "value": "5.0",
+        "count": 2907
+      }
+    ],
+    "junction_control": [
+      {
+        "value": "Missing",
+        "count": 137133
+      },
+      {
+        "value": "4.0",
+        "count": 135859
+      },
+      {
+        "value": "2.0",
+        "count": 34548
+      },
+      {
+        "value": "3.0",
+        "count": 2184
+      },
+      {
+        "value": "1.0",
+        "count": 1431
+      }
+    ],
+    "second_road_class": [
+      {
+        "value": "6.0",
+        "count": 144067
+      },
+      {
+        "value": "0.0",
+        "count": 100046
+      },
+      {
+        "value": "3.0",
+        "count": 32967
+      },
+      {
+        "value": "4.0",
+        "count": 12534
+      },
+      {
+        "value": "Missing",
+        "count": 11338
+      },
+      {
+        "value": "5.0",
+        "count": 8671
+      },
+      {
+        "value": "1.0",
+        "count": 1384
+      },
+      {
+        "value": "2.0",
+        "count": 148
+      }
+    ],
+    "pedestrian_crossing_human_control_historic": [
+      {
+        "value": "0.0",
+        "count": 230155
+      },
+      {
+        "value": "Missing",
+        "count": 76649
+      },
+      {
+        "value": "2.0",
+        "count": 3230
+      },
+      {
+        "value": "1.0",
+        "count": 1121
+      }
+    ],
+    "pedestrian_crossing_physical_facilities_historic": [
+      {
+        "value": "0.0",
+        "count": 181221
+      },
+      {
+        "value": "Missing",
+        "count": 74457
+      },
+      {
+        "value": "5.0",
+        "count": 21188
+      },
+      {
+        "value": "4.0",
+        "count": 15360
+      },
+      {
+        "value": "1.0",
+        "count": 11699
+      },
+      {
+        "value": "8.0",
+        "count": 6542
+      },
+      {
+        "value": "7.0",
+        "count": 688
+      }
+    ],
+    "light_conditions": [
+      {
+        "value": "1.0",
+        "count": 221728
+      },
+      {
+        "value": "4.0",
+        "count": 65246
+      },
+      {
+        "value": "6.0",
+        "count": 16876
+      },
+      {
+        "value": "7.0",
+        "count": 5023
+      },
+      {
+        "value": "5.0",
+        "count": 2275
+      }
+    ],
+    "weather_conditions": [
+      {
+        "value": "1.0",
+        "count": 248542
+      },
+      {
+        "value": "2.0",
+        "count": 35176
+      },
+      {
+        "value": "Missing",
+        "count": 9434
+      },
+      {
+        "value": "8.0",
+        "count": 9427
+      },
+      {
+        "value": "5.0",
+        "count": 3258
+      },
+      {
+        "value": "4.0",
+        "count": 2882
+      },
+      {
+        "value": "7.0",
+        "count": 1358
+      },
+      {
+        "value": "3.0",
+        "count": 950
+      },
+      {
+        "value": "6.0",
+        "count": 128
+      }
+    ],
+    "road_surface_conditions": [
+      {
+        "value": "1.0",
+        "count": 223343
+      },
+      {
+        "value": "2.0",
+        "count": 75660
+      },
+      {
+        "value": "Missing",
+        "count": 6817
+      },
+      {
+        "value": "4.0",
+        "count": 4199
+      },
+      {
+        "value": "3.0",
+        "count": 634
+      },
+      {
+        "value": "5.0",
+        "count": 502
+      }
+    ],
+    "special_conditions_at_site": [
+      {
+        "value": "0.0",
+        "count": 233872
+      },
+      {
+        "value": "Missing",
+        "count": 71719
+      },
+      {
+        "value": "4.0",
+        "count": 2916
+      },
+      {
+        "value": "1.0",
+        "count": 728
+      },
+      {
+        "value": "5.0",
+        "count": 559
+      },
+      {
+        "value": "7.0",
+        "count": 549
+      },
+      {
+        "value": "3.0",
+        "count": 407
+      },
+      {
+        "value": "6.0",
+        "count": 280
+      },
+      {
+        "value": "2.0",
+        "count": 125
+      }
+    ],
+    "carriageway_hazards_historic": [
+      {
+        "value": "0.0",
+        "count": 235297
+      },
+      {
+        "value": "Missing",
+        "count": 70838
+      },
+      {
+        "value": "2.0",
+        "count": 2593
+      },
+      {
+        "value": "7.0",
+        "count": 719
+      },
+      {
+        "value": "6.0",
+        "count": 638
+      },
+      {
+        "value": "1.0",
+        "count": 619
+      },
+      {
+        "value": "3.0",
+        "count": 451
+      }
+    ],
+    "urban_or_rural_area": [
+      {
+        "value": "1.0",
+        "count": 209379
+      },
+      {
+        "value": "2.0",
+        "count": 101773
+      }
+    ],
+    "trunk_road_flag": [
+      {
+        "value": "2.0",
+        "count": 269314
+      },
+      {
+        "value": "Missing",
+        "count": 21999
+      },
+      {
+        "value": "1.0",
+        "count": 19842
+      }
+    ],
+    "month": [
+      {
+        "value": "6",
+        "count": 28157
+      },
+      {
+        "value": "11",
+        "count": 27667
+      },
+      {
+        "value": "10",
+        "count": 27545
+      },
+      {
+        "value": "5",
+        "count": 27231
+      },
+      {
+        "value": "7",
+        "count": 26830
+      },
+      {
+        "value": "9",
+        "count": 26628
+      },
+      {
+        "value": "1",
+        "count": 26080
+      },
+      {
+        "value": "8",
+        "count": 25546
+      },
+      {
+        "value": "3",
+        "count": 24819
+      },
+      {
+        "value": "12",
+        "count": 24552
+      },
+      {
+        "value": "4",
+        "count": 23328
+      },
+      {
+        "value": "2",
+        "count": 22772
+      }
+    ]
+  },
+  "defaults": {
+    "police_force": "1",
+    "day_of_week": "6",
+    "first_road_class": "3",
+    "road_type": "6.0",
+    "speed_limit": "30.0",
+    "junction_detail_historic": "0.0",
+    "junction_control": "Missing",
+    "second_road_class": "6.0",
+    "pedestrian_crossing_human_control_historic": "0.0",
+    "pedestrian_crossing_physical_facilities_historic": "0.0",
+    "light_conditions": "1.0",
+    "weather_conditions": "1.0",
+    "road_surface_conditions": "1.0",
+    "special_conditions_at_site": "0.0",
+    "carriageway_hazards_historic": "0.0",
+    "urban_or_rural_area": "1.0",
+    "trunk_road_flag": "2.0",
+    "month": "6"
+  },
+  "force_centres": {
+    "1": [
+      51.514122,
+      -0.11585
+    ],
+    "10": [
+      54.977742500000005,
+      -1.578959
+    ],
+    "11": [
+      54.7292,
+      -1.574677
+    ],
+    "12": [
+      54.0174875,
+      -1.140665
+    ],
+    "13": [
+      53.774219,
+      -1.649285
+    ],
+    "14": [
+      53.4420315,
+      -1.391035
+    ],
+    "16": [
+      53.743911,
+      -0.360077
+    ],
+    "17": [
+      54.570298,
+      -1.239139
+    ],
+    "20": [
+      52.48933,
+      -1.914189
+    ],
+    "21": [
+      52.822295999999994,
+      -2.100061
+    ],
+    "22": [
+      52.3348675,
+      -2.4191314999999998
+    ],
+    "23": [
+      52.370547,
+      -1.531251
+    ],
+    "3": [
+      54.55374,
+      -2.970802
+    ],
+    "30": [
+      53.013563000000005,
+      -1.4620435
+    ],
+    "31": [
+      52.99372,
+      -1.156184
+    ],
+    "32": [
+      53.112584,
+      -0.341223
+    ],
+    "33": [
+      52.6387985,
+      -1.143973
+    ],
+    "34": [
+      52.269664,
+      -0.8651310000000001
+    ],
+    "35": [
+      52.3380925,
+      -0.0095905
+    ],
+    "36": [
+      52.637142499999996,
+      1.2321345
+    ],
+    "37": [
+      52.138593,
+      1.1357575
+    ],
+    "4": [
+      53.774489,
+      -2.69122
+    ],
+    "40": [
+      51.9257525,
+      -0.4627705
+    ],
+    "41": [
+      51.7518985,
+      -0.2706235
+    ],
+    "42": [
+      51.7016925,
+      0.519506
+    ],
+    "43": [
+      51.626633999999996,
+      -0.8909075
+    ],
+    "44": [
+      50.913729,
+      -1.200198
+    ],
+    "45": [
+      51.311742,
+      -0.458888
+    ],
+    "46": [
+      51.314048,
+      0.554562
+    ],
+    "47": [
+      50.853995499999996,
+      -0.153373
+    ],
+    "48": [
+      51.51379,
+      -0.08908
+    ],
+    "5": [
+      53.419113,
+      -2.95441
+    ],
+    "50": [
+      50.4597555,
+      -4.127822999999999
+    ],
+    "52": [
+      51.423315,
+      -2.596467
+    ],
+    "53": [
+      51.854518999999996,
+      -2.1953285
+    ],
+    "54": [
+      51.423259,
+      -1.84433
+    ],
+    "55": [
+      50.738768,
+      -1.957929
+    ],
+    "6": [
+      53.49438,
+      -2.248492
+    ],
+    "60": [
+      53.183068,
+      -3.435502
+    ],
+    "61": [
+      51.643792000000005,
+      -3.0339165
+    ],
+    "62": [
+      51.555947,
+      -3.386527
+    ],
+    "63": [
+      51.945883,
+      -4.08758
+    ],
+    "7": [
+      53.26578,
+      -2.557918
+    ],
+    "99": [
+      55.922642499999995,
+      -3.8236334999999997
+    ]
+  },
+  "classified_rate": {
+    "first": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 0.0,
+      "6": 0.0
+    },
+    "second": {
+      "0.0": 0.0,
+      "1.0": 1.0,
+      "2.0": 1.0,
+      "3.0": 1.0,
+      "4.0": 1.0,
+      "5.0": 0.0,
+      "6.0": 0.0,
+      "Missing": 0.0
+    }
+  },
+  "numeric_defaults": {
+    "n_vehicles": 2,
+    "min_driver_age": 32.0,
+    "max_driver_age": 46.0,
+    "share_male": 50.0,
+    "max_vehicle_age": 10.0
+  },
+  "driver_age_bounds": [
+    15,
+    100
+  ],
+  "vehicle_age_max": 40,
+  "n_rows": 311155,
+  "years": [
+    2022,
+    2023,
+    2024
+  ],
+  "base_rate": 0.24088958879015282,
+  "n_features": 45,
+  "strategy": "S1",
+  "threshold": 0.4,
+  "holdout": {
+    "roc_auc": 0.7058053439176122,
+    "pr_auc": 0.4399511512356543,
+    "precision": 0.32243078492977795,
+    "recall": 0.8009472350076713,
+    "balanced_acc": 0.633411805480127
+  }
+}
