@@ -10,8 +10,8 @@ The script writes SHAP importance, beeswarm, dependence, and waterfall outputs
 to --out-dir. It accepts a logreg model choice, but SHAP's TreeExplainer is
 intended for the tree models (RF, LightGBM, and XGBoost).
 
-Example (from FINAL_CODES/):
-    python train/train_with_shap.py --model xgboost --strategy S0
+Example:
+    python train/train.py --model xgboost --strategy S0
 """
 import argparse
 import logging
@@ -263,15 +263,15 @@ def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", choices=["logreg", "rf", "lightgbm", "xgboost", "all"], default="all")
-    parser.add_argument("--strategies", nargs="+", choices=ALL_STRATEGIES, default=["S0", "S1"])
+    parser.add_argument("--strategies", nargs="+", choices=ALL_STRATEGIES, default=["S0", "S1", "S2", "S3", "S4"])
     parser.add_argument("--thresholds", nargs="+", type=float,
-                        default=[0.50, 0.55, 0.60, 0.65, 0.70])
+                        default=[0.4, 0.50, 0.55, 0.60, 0.65, 0.70])
     parser.add_argument("--target", choices=["target_severe_fatal", "target_fatal_only"],
-                        default="target_severe_fatal")
+                        default="target_severe_fatal")  
     parser.add_argument("--in", dest="input_path", default=str(root / "data" / "collisions_clean.parquet"))
-    parser.add_argument("--out", default=str(root / "reports" / "shap_analysis_results.csv"),
+    parser.add_argument("--out", default=str(root / "reports" / "final_results" / "final_all_model_results.csv"),
                         help="Base path; writes <stem>.csv (CV folds), <stem>_cv_summary.csv, <stem>_holdout.csv")
-    parser.add_argument("--n-splits", type=int, default=5)
+    parser.add_argument("--n-splits", type=int, default=10)
     parser.add_argument("--quick", action="store_true", help="3 folds; debugging only, NOT reportable")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")

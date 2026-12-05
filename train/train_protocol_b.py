@@ -30,7 +30,7 @@ from sklearn.model_selection import train_test_split
 
 from train_logreg_imbalance import CATEGORICAL_COLS, NUMERIC_COLS, engineer_features
 from location_features import LOC_RAW
-from train_with_shap import fit_model
+from train import fit_model
 
 LOG = logging.getLogger(__name__)
 ALL_STRATEGIES = ("S0", "S1", "S2", "S3", "S4")
