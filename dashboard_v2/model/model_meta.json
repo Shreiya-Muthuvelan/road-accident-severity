@@ -902,10 +902,12 @@
   "strategy": "S1",
   "threshold": 0.4,
   "holdout": {
-    "roc_auc": 0.7058053439176122,
-    "pr_auc": 0.4399511512356543,
-    "precision": 0.32243078492977795,
-    "recall": 0.8009472350076713,
-    "balanced_acc": 0.633411805480127
+    "roc_auc": 0.7038,
+    "pr_auc": 0.4380,
+    "precision": 0.3656,
+    "recall": 0.6371,
+    "balanced_acc": 0.6432,
+    "accuracy": 0.6463,
+    "f1_score": 0.4646
   }
 }

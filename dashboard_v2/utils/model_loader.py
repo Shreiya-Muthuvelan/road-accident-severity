@@ -1,11 +1,14 @@
 """Loads the exported (model, transform, threshold) artefact and its metadata."""
 import json
+import logging
 from dataclasses import dataclass
 
 import cloudpickle
 import streamlit as st
 
 from . import ARTIFACT_PATH, META_PATH
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -27,7 +30,12 @@ def require_bundle() -> Bundle:
     if not (ARTIFACT_PATH.exists() and META_PATH.exists()):
         st.error(
             "Model artefact not found. Export it once from the repository root with "
-            "`python dashboard/export_model.py`, then reload this page."
+            "`python dashboard_v2/export_model.py`, then reload this page."
         )
         st.stop()
-    return _load()
+    try:
+        return _load()
+    except Exception:
+        logger.exception("RoadSense model bundle could not be loaded")
+        st.error("RoadSense AI could not load the bundled model. Check the model files and installed dashboard dependencies.")
+        st.stop()

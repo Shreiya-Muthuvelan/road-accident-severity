@@ -1,17 +1,40 @@
-# Road Accident Severity Dashboard
+# RoadSense AI
 
-Lives in `dashboard/` inside the project repo so it can import `train/` and `src/` directly.
+RoadSense AI is the Streamlit cockpit for the Road Accident Severity project.
 
-```bash
-pip install -r dashboard/requirements.txt
-python dashboard/export_model.py          # once, and again when the final experiment finishes
-streamlit run dashboard/app.py
+From the repository root:
+
+```powershell
+python -m pip install -r dashboard_v2/requirements.txt
+cd dashboard_v2
+python -m streamlit run app.py
 ```
 
-`export_model.py` fits XGBoost with the project's own `fit_model` (same 80/20 split, seed 42),
-reads the final strategy and threshold from `reports/FINAL_all_model_results_holdout.csv`
-(override with `--strategy` / `--threshold`), and writes `model/severity_model.pkl` and
-`model/model_meta.json`. The dashboard calls the pickled `transform` and `predict_proba`;
-it never rebuilds encoders, imputers, location encodings or resampling.
+Start Streamlit from inside `dashboard_v2` to load its theme configuration. The
+bundled model and metadata are used automatically.
 
-Status: Scenario Simulator done. What-if, Explainability and Dataset Insights to follow.
+## Collision Simulation Cockpit
+
+- Open Simulator to use the supplied RoadSense cockpit. Speed, weather, road
+  configuration and vehicle tiles update the top-down illustration immediately.
+- The simulator offers 13 scenario inputs in a single panel with selection
+  cards and cockpit-style selectors. Additional model fields use the scenario defaults. The road tile sets the default junction fields. Straight
+  and Curve share the non-junction mapping because the model has no curvature
+  feature. Motorcycle and heavy goods vehicle cards set their involvement flags.
+- Run a severity prediction and save that result as Scenario A. Edit the inputs
+  and run Scenario B to see the percentage-point difference and changed inputs.
+  Comparisons and draft inputs are held in the current Streamlit session.
+- Local TreeSHAP uses the bundled classifier and fitted transform. The cockpit
+  checks that the contributions reconstruct the predicted probability before
+  displaying them. Contributions are in log-odds and grouped by model feature.
+
+Predictions describe model estimates for hypothetical recorded collisions.
+Scenario comparisons do not estimate causal effects.
+
+## Model artefacts
+
+The app uses the bundled classifier, fitted transform and decision threshold
+directly. When intentionally refreshing the model export, run
+`python dashboard_v2/export_model.py` from the repository root. The export
+uses the project's existing training protocol and writes the classifier and
+metadata to `dashboard_v2/model/`.
