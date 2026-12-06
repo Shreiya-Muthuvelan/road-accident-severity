@@ -33,8 +33,8 @@ Scenario comparisons do not estimate causal effects.
 
 ## Model artefacts
 
-The app uses the bundled classifier, fitted transform and decision threshold
-directly. When intentionally refreshing the model export, run
+The app uses the bundled classifier and fitted transform directly. The simulator
+classifies scores at or above 0.50 as Serious / Fatal. When refreshing the model export, run
 `python dashboard_v2/export_model.py` from the repository root. The export
 uses the project's existing training protocol and writes the classifier and
 metadata to `dashboard_v2/model/`.
