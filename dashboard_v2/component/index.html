@@ -15,10 +15,13 @@ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feature button .count-icon{width:24px;height:24px}
 .feature .label svg{display:block;stroke-linecap:round;stroke-linejoin:round}
 .actions{display:grid;gap:16px}
+.demo-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.demo-presets button{padding:10px}
+.demo-presets button:disabled{opacity:.7;cursor:wait}
 .predict:hover{background:#b9d5a2}.predict:disabled{opacity:.7;cursor:wait}
 #result h2{margin:0;font-size:22px}#result .stats div{border-radius:12px}
 @media(max-width:900px){.workspace > .left{display:contents}.preview{grid-row:1}.right{grid-row:2}.actions{grid-row:3}}
-</style><main><header><span class="logo" id="logo"></span><div><h1>RoadSense AI</h1><small>Interactive collision intelligence</small></div><span class="status" id="status">● Simulator</span></header><hr><nav id="nav"></nav><div class="workspace" id="workspace"><div class="left" id="previewColumn"><section class="preview" id="preview"><header><div><small>LIVE SCENARIO PREVIEW</small><h2 id="sceneTitle"></h2></div><span id="weatherIcon"></span></header><svg class="scene" id="scene" viewBox="0 0 340 200" role="img" aria-label="Illustrative road scenario"></svg><div class="stats" id="stats"></div></section><div class="actions"><button class="predict" id="predict">Run Severity Prediction</button><div class="note" id="note" role="status">Illustrative preview · Not a physics-based collision simulation</div><section class="controls" id="result" aria-live="polite" hidden></section></div></div><div class="right"><section class="controls" id="controls"></section></div></div></main><script>
+</style><main><header><span class="logo" id="logo"></span><div><h1>RoadSense AI</h1><small>Interactive collision intelligence</small></div><span class="status" id="status">● Simulator</span></header><hr><nav id="nav"></nav><div class="workspace" id="workspace"><div class="left" id="previewColumn"><section class="preview" id="preview"><header><div><small>LIVE SCENARIO PREVIEW</small><h2 id="sceneTitle"></h2></div><span id="weatherIcon"></span></header><svg class="scene" id="scene" viewBox="0 0 340 200" role="img" aria-label="Illustrative road scenario"></svg><div class="stats" id="stats"></div></section><div class="actions"><button class="predict" id="predict">Run Severity Prediction</button><div class="demo-presets" id="demoPresets" role="group" aria-label="Demo presets"><button type="button" data-preset="severe">Severe demo</button><button type="button" data-preset="slight">Slight demo</button></div><div class="note" id="note" role="status">Illustrative preview · Not a physics-based collision simulation</div><section class="controls" id="result" aria-live="polite" hidden></section></div></div><div class="right"><section class="controls" id="controls"></section></div></div></main><script>
 const icons={route:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h7a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h7"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',car:'<path d="m5 10 2-5h10l2 5M3 17v-5l2-2h14l2 2v5H3zm2 0v3m14-3v3M7 14h1m8 0h1"/>',chart:'<path d="M3 20V4m0 16h18M7 15l4-5 4 3 6-8"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',rain:'<path d="M5 15a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 0 7H5m3 3-1 3m5-3-1 3m5-3-1 3"/>',fog:'<path d="M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 0 7M3 16h18M6 20h12"/>',bike:'<circle cx="5" cy="18" r="4"/><circle cx="19" cy="18" r="4"/><path d="m5 18 5-9 4 9H5m9 0 4-12h3M8 9h5"/>',truck:'<path d="M2 4h13v14H2zM15 10h4l3 4v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',gauge:'<path d="M4 19a10 10 0 1 1 16 0M12 14l5-6"/><circle cx="12" cy="14" r="1"/>'};Object.assign(icons, {
     clipboard: '<path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l2 2 5-5"/>',
     junction: '<path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6M12 3v3m0 4v4m0 4v3M3 12h3m12 0h3"/>',
@@ -248,6 +251,7 @@ function updateResult() {
     if (pending && (prediction?.request === pending || feedback?.request === pending)) pending = null;
     $('predict').disabled = !ready || Boolean(pending);
     $('controls').inert = Boolean(pending);
+    for (const button of $('demoPresets').children) button.disabled = !ready || Boolean(pending);
     const current = prediction?.draft && ['speed', 'weather', 'road', 'vehicle'].every(
         field => state[field] === prediction.draft[field]
     ) && Object.entries(state.advanced).every(([field, value]) => value === prediction.draft.advanced[field]);
@@ -284,6 +288,7 @@ let ready = false;
 let pending = null;
 let prediction = null;
 let feedback = null;
+let presets = {};
 
 $('logo').innerHTML = icon('route');
 $('nav').innerHTML = [['Overview','home'],['Simulator','car']].map(
@@ -295,6 +300,15 @@ for (const button of $('nav').querySelectorAll('button')) {
     };
 }
 $('predict').onclick = () => emit('predict');
+for (const button of $('demoPresets').children) {
+    button.onclick = () => {
+        const preset = presets[button.dataset.preset];
+        if (!ready || pending || !preset) return;
+        Object.assign(state, preset, {advanced: {...preset.advanced}});
+        refreshControls();
+        emit();
+    };
+}
 
 window.addEventListener('message', event => {
     if (event.source !== window.parent || event.data?.type !== 'streamlit:render') return;
@@ -305,6 +319,7 @@ window.addEventListener('message', event => {
         refreshControls();
         ready = true;
     }
+    presets = args.presets;
     active = args.page;
     prediction = args.result;
     feedback = args.feedback;

@@ -18,6 +18,28 @@ WEATHER = {"Clear": "1.0", "Rain": "2.0", "Fog": "7.0"}
 ROADS = ("Straight", "Junction", "Curve")
 VEHICLES = ("Car", "Motorcycle", "Truck")
 DEFAULT_DRAFT = {"speed": 40, "weather": "Clear", "road": "Junction", "vehicle": "Car", "advanced": {}}
+DEMO_PRESETS = {
+    "severe": {
+        "speed": 70, "weather": "Clear", "road": "Straight", "vehicle": "Motorcycle",
+        "advanced": {
+            "has_motorcycle": True, "has_hgv": True, "n_vehicles": 2,
+            "road_type": "6.0", "junction_detail_historic": "0.0",
+            "light_conditions": "6.0", "road_surface_conditions": "4.0",
+            "weather_conditions": "4.0", "share_male": 100, "youngest_driver": 70,
+            "driver_details_unknown": False, "pedestrian_crossing_physical_facilities_historic": "0.0",
+        },
+    },
+    "slight": {
+        "speed": 30, "weather": "Clear", "road": "Straight", "vehicle": "Car",
+        "advanced": {
+            "has_motorcycle": False, "has_hgv": False, "n_vehicles": 2,
+            "road_type": "6.0", "junction_detail_historic": "0.0",
+            "light_conditions": "1.0", "road_surface_conditions": "1.0",
+            "weather_conditions": "1.0", "share_male": 50, "youngest_driver": 39,
+            "driver_details_unknown": False, "pedestrian_crossing_physical_facilities_historic": "0.0",
+        },
+    },
+}
 FIELD_NAMES = {
     "has_motorcycle": "Motorcycle involved",
     "driver_details_unknown": "Driver / vehicle details recorded",
@@ -114,7 +136,7 @@ def render_cockpit(active, pages, bundle):
 
     event = component(
         page=active, draft=session.get("rs_component_draft", DEFAULT_DRAFT),
-        fields=fields, result=summary, feedback=session.get("rs_component_feedback"),
+        fields=fields, presets=DEMO_PRESETS, result=summary, feedback=session.get("rs_component_feedback"),
         key="roadsense_cockpit",
     )
     if not event or event["id"] == session.get("rs_component_event"):
