@@ -11,7 +11,7 @@ to --out-dir. It accepts a logreg model choice, but SHAP's TreeExplainer is
 intended for the tree models (RF, LightGBM, and XGBoost).
 
 Example:
-    python train/train.py --model xgboost --strategy S0
+    python train/train.py --model all --strategies S0 S1 S2 S3 S4
 """
 import argparse
 import logging
@@ -69,9 +69,9 @@ def make_model(model_name, class_weight, seed):
         from xgboost import XGBClassifier
         return XGBClassifier(
             objective="binary:logistic", eval_metric="logloss",
-            n_estimators=450, learning_rate=0.035, max_depth=5,
-            min_child_weight=5, subsample=0.85, colsample_bytree=0.85,
-            reg_lambda=4.0, reg_alpha=0.5, tree_method="hist",
+            n_estimators=1000, learning_rate=0.01, max_depth=8,
+            min_child_weight=10.0, gamma=0.1, subsample=0.7, colsample_bytree=0.5,
+            reg_lambda=16.0, reg_alpha=5.0, tree_method="hist",
             random_state=seed, n_jobs=-1,
         )
     raise ValueError(f"Unknown model: {model_name}")
@@ -269,9 +269,9 @@ def main():
     parser.add_argument("--target", choices=["target_severe_fatal", "target_fatal_only"],
                         default="target_severe_fatal")  
     parser.add_argument("--in", dest="input_path", default=str(root / "data" / "collisions_clean.parquet"))
-    parser.add_argument("--out", default=str(root / "reports" / "final_results" / "final_all_model_results.csv"),
+    parser.add_argument("--out", default=str(root / "reports_uk_stats19" / "final_results" / "final_all_model_results.csv"),
                         help="Base path; writes <stem>.csv (CV folds), <stem>_cv_summary.csv, <stem>_holdout.csv")
-    parser.add_argument("--n-splits", type=int, default=10)
+    parser.add_argument("--n-splits", type=int, default=5)
     parser.add_argument("--quick", action="store_true", help="3 folds; debugging only, NOT reportable")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")

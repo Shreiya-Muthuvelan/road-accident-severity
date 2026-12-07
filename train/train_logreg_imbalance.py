@@ -1,5 +1,5 @@
 """
-Train Logistic Regression with repeated stratified CV (Protocol A).
+Train Logistic Regression with repeated stratified CV (Protocol A - random sampling).
 Each outer fold uses a validation slice to choose a threshold and a separate
 test slice for scoring. The run reports the baseline and strategies S0-S4;
 S5 is an output alias for S0 scored at its validation-tuned threshold.
@@ -352,7 +352,7 @@ def summarize(results_df: pd.DataFrame) -> pd.DataFrame:
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     default_in_path = repo_root / "data" / "collisions_clean.parquet"
-    default_out_path = repo_root / "reports" / "logreg_results.csv"
+    default_out_path = repo_root / "reports_uk_stats19" / "logreg_results.csv"
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--in", dest="in_path", default=str(default_in_path))

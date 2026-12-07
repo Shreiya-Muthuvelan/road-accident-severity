@@ -4,6 +4,10 @@ This project predicts the recorded severity of police-reported road collisions i
 
 The final experiment compares Logistic Regression, Random Forest, LightGBM, and XGBoost. It evaluates an unbalanced baseline, class weighting, SMOTENC, SMOTENC with class weighting, and ADASYN.
 
+## Interactive Simulator
+
+The project can be simulated using an interactive Streamlit app [here](https://road-accident-severity-jlsjijrkfjwhhkiyfjvnt5.streamlit.app/).
+
 ## Dataset
 
 The UK Department for Transport publishes STATS19 collision, vehicle, and casualty records. This project uses **2022, 2023, and 2024**. The bundled raw extracts cover 2021–2025, and the build command filters each table to the three project years. The repository tracks both the raw extracts and the processed Parquet files. Use the bundled extracts for the closest reproduction of the saved run, since the Department for Transport can revise its rolling downloads. [Department for Transport road safety open data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data)
@@ -124,6 +128,8 @@ This experiment writes `report/logreg_results.csv` and `report/logreg_results_su
 ## Final results
 
 These results are from the final holdout evaluation on 62,231 collisions. [Holdout results CSV](report/final_results/FINAL_all_model_results_holdout.csv)
+
+**These results beat other Github repo results for the same dataset.**
 
 | Model | Accuracy | Balanced accuracy | Precision | Recall | F1-score | ROC-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -11,7 +11,7 @@ to --out-dir. It accepts a logreg model choice, but SHAP's TreeExplainer is
 intended for the tree models (RF, LightGBM, and XGBoost).
 
 Example:
-    python train/train.py --model xgboost --strategy S0
+    python train/train_tuned.py --model xgboost --strategy S0
 """
 import argparse
 import logging
@@ -274,7 +274,7 @@ def main():
     parser.add_argument("--target", choices=["target_severe_fatal", "target_fatal_only"],
                         default="target_severe_fatal")  
     parser.add_argument("--in", dest="input_path", default=str(root / "data" / "collisions_clean.parquet"))
-    parser.add_argument("--out", default=str(root / "reports" / "final_results" / "final_all_model_results.csv"),
+    parser.add_argument("--out", default=str(root / "reports_uk_stats19" / "xgboost_tuning_results" / "final_results" / "final_all_model_results.csv"),
                         help="Base path; writes <stem>.csv (CV folds), <stem>_cv_summary.csv, <stem>_holdout.csv")
     parser.add_argument("--n-splits", type=int, default=5)
     parser.add_argument("--quick", action="store_true", help="3 folds; debugging only, NOT reportable")

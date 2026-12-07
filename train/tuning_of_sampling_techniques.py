@@ -253,7 +253,7 @@ def main():
     parser.add_argument("--target", choices=["target_severe_fatal", "target_fatal_only"],
                         default="target_severe_fatal")
     parser.add_argument("--in", dest="input_path", default=str(root / "data" / "collisions_clean.parquet"))
-    parser.add_argument("--out", default=str(root / "reports" / "all_model_results.csv"),
+    parser.add_argument("--out", default=str(root / "reports_uk_stats19" / "sampling_tuning_results" / "all_model_results.csv"),
                         help="Base path; writes <stem>.csv (CV folds), <stem>_cv_summary.csv, <stem>_holdout.csv")
     parser.add_argument("--n-splits", type=int, default=5)
     parser.add_argument("--quick", action="store_true", help="3 folds; debugging only, NOT reportable")

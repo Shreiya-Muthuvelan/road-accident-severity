@@ -1,0 +1,363 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoadSense AI</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101f1c;color:#e6eee0;font:15px system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:24px;display:grid;gap:16px}header,.row{display:flex;align-items:center;gap:14px}header h1{margin:0;font-size:28px}small{color:#9cb5a7}header small{display:block}.logo{background:#25443b;padding:12px;border-radius:12px;color:#b7d8ad}.status{margin-left:auto;color:#b9d7a8;font-size:12px}nav,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #354e41;background:#223a30;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px}button:hover{background:#304d40}button[aria-pressed=true]{background:#395b47;border-color:#a3c492;color:#dfe8b9}button svg,.logo svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav button{padding:10px;background:#192d27}nav button svg{width:24px;height:24px}.preview{background:#21382f;border-radius:18px;overflow:hidden}.preview header{padding:18px}.preview h2{margin:5px 0 0;font-size:22px}.preview header svg{margin-left:auto;width:36px;height:36px;color:#d9cb8d;stroke:currentColor;fill:none;stroke-width:1.7}.scene{width:100%;display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.stats div{background:#192e27;text-align:center;padding:16px}.stats strong{display:block;font-size:20px;color:#e2ebcd}.controls{background:#192d27;border-radius:18px;padding:20px;display:grid;gap:16px}.row h2{font-size:18px;margin:0}.row strong{margin-left:auto;font-size:28px;color:#cbe1ba}.row svg{width:30px;height:30px;stroke:#b9d7a8;fill:none;stroke-width:1.7}.label{color:#b6ccb8;font-weight:600}input[type=range]{width:100%;accent-color:#b9d5a2}hr{width:100%;border:0;border-top:1px solid #344b40;margin:0}.road-mini{width:100%;max-width:130px;height:65px}.predict{background:#c7dfb1;color:#172d20;font-weight:700;display:block;border:0}.note{font-size:12px;text-align:center;color:#9cb5a7}button:focus-visible,input:focus-visible{outline:2px solid #d9cb8d;outline-offset:3px}@media(max-width:500px){main{padding:12px}.controls{padding:12px}button{padding:9px;font-size:12px}header h1{font-size:23px}}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}.left{position:sticky;top:18px;display:grid;gap:16px}.right{display:grid;gap:16px}.feature{display:grid;gap:10px}.feature h3{margin:0;font-size:15px;color:#b6ccb8}.feature .grid{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}.feature button{min-height:88px;font-size:13px;padding:10px;text-align:center}.feature button svg{width:36px;height:36px}.section-title{font-size:22px;margin:0;color:#e2ebcd}.section-sub{margin:0;color:#9cb5a7;font-size:13px}.meter{font-size:27px;color:#cbe1ba;font-weight:700}.road-mini{max-width:100px} .feature button .road-mini{width:70px;height:46px} .feature button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a3c492}.feature input{min-height:28px}.predict{min-height:56px} .preview header svg{display:block} .preview header #weatherIcon{margin-left:auto}.range-labels{display:flex;justify-content:space-between;color:#9cb5a7;font-size:12px}::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#101f1c}::-webkit-scrollbar-thumb{background:#527660;border:2px solid #101f1c;border-radius:10px} @media(max-width:900px){.workspace{grid-template-columns:1fr}.left{position:static}} @media(max-width:500px){.feature .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+[hidden]{display:none!important}
+.workspace > .left{top:0;transform:translateY(var(--preview-offset,0px))}
+.feature .row strong{font-size:27px}
+nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.feature .grid button{height:116px;overflow-wrap:anywhere}
+@media(max-width:500px){.feature .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feature button{justify-content:center}
+.feature .meter{line-height:1}
+.feature button .count-icon{width:24px;height:24px}
+.feature .label svg{display:block;stroke-linecap:round;stroke-linejoin:round}
+.actions{display:grid;gap:16px}
+.demo-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.demo-presets button{padding:10px}
+.demo-presets button:disabled{opacity:.7;cursor:wait}
+.predict:hover{background:#b9d5a2}.predict:disabled{opacity:.7;cursor:wait}
+#result h2{margin:0;font-size:22px}#result .stats div{border-radius:12px}
+@media(max-width:900px){.workspace > .left{display:contents}.preview{grid-row:1}.right{grid-row:2}.actions{grid-row:3}}
+</style><main><header><span class="logo" id="logo"></span><div><h1>RoadSense AI</h1><small>Interactive collision intelligence</small></div><span class="status" id="status">● Simulator</span></header><hr><nav id="nav"></nav><div class="workspace" id="workspace"><div class="left" id="previewColumn"><section class="preview" id="preview"><header><div><small>LIVE SCENARIO PREVIEW</small><h2 id="sceneTitle"></h2></div><span id="weatherIcon"></span></header><svg class="scene" id="scene" viewBox="0 0 340 200" role="img" aria-label="Illustrative road scenario"></svg><div class="stats" id="stats"></div></section><div class="actions"><button class="predict" id="predict">Run Severity Prediction</button><div class="demo-presets" id="demoPresets" role="group" aria-label="Demo presets"><button type="button" data-preset="severe">Severe demo</button><button type="button" data-preset="slight">Slight demo</button></div><div class="note" id="note" role="status">Illustrative preview · Not a physics-based collision simulation</div><section class="controls" id="result" aria-live="polite" hidden></section></div></div><div class="right"><section class="controls" id="controls"></section></div></div></main><script>
+const icons={route:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h7a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h7"/>',home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',car:'<path d="m5 10 2-5h10l2 5M3 17v-5l2-2h14l2 2v5H3zm2 0v3m14-3v3M7 14h1m8 0h1"/>',chart:'<path d="M3 20V4m0 16h18M7 15l4-5 4 3 6-8"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',rain:'<path d="M5 15a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 0 7H5m3 3-1 3m5-3-1 3m5-3-1 3"/>',fog:'<path d="M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 0 7M3 16h18M6 20h12"/>',bike:'<circle cx="5" cy="18" r="4"/><circle cx="19" cy="18" r="4"/><path d="m5 18 5-9 4 9H5m9 0 4-12h3M8 9h5"/>',truck:'<path d="M2 4h13v14H2zM15 10h4l3 4v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>',gauge:'<path d="M4 19a10 10 0 1 1 16 0M12 14l5-6"/><circle cx="12" cy="14" r="1"/>'};Object.assign(icons, {
+    clipboard: '<path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l2 2 5-5"/>',
+    junction: '<path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6M12 3v3m0 4v4m0 4v3M3 12h3m12 0h3"/>',
+    surface: '<path d="M3 19h18M5 15l4-12m6 0 4 12m-7-10v2m0 3v2m0 3v2M5 21h14"/>',
+    split: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M12 12l-6 6"/>',
+    headlight: '<path d="M12 6c-5 0-8 2-8 6s3 6 8 6V6zm4 1 5-2m-5 7h6m-6 5 5 2"/>',
+    driver: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 11l7 1m4 0 7-1m-9 3v7"/>',
+    carriageway: '<path d="M4 21 8 3m8 0 4 18M12 3v3m0 3v3m0 3v3m0 2v1"/>',
+    crossing: '<circle cx="13" cy="4" r="2"/><path d="m8 12 3-4 3 1 3 4m-4-4-2 6 4 5m-4-5-4 5M3 22h18"/>',
+    convoy: '<path d="m3 7 2-4h8l2 4m-13 0h14v5H2zM4 12v2m10-2v2m-5 3 2-3h8l2 3M8 17h14v4H8z"/>',
+    cross: '<path d="m6 6 12 12M18 6 6 18"/>',
+    cloud: '<path d="M6 17a5 5 0 1 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1-1 8z"/>',
+    snow: '<path d="M12 3v18M4 7l16 10M4 17 20 7M9 5l3 3 3-3m-6 14 3-3 3 3"/>'
+});const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]}</svg>`;const $=id=>document.getElementById(id);const state={speed:40,weather:'Clear',road:'Junction',vehicle:'Car',advanced:{}};const path=r=>r==='Curve'?'M120 210 Q260 100 170 -10':'M170 -10 V210';function mini(r){let d=r==='Curve'?'M20 56 Q65 25 30 -2':'M40 -2 V56';return `<svg class="road-mini" viewBox="0 0 80 54" aria-hidden="true"><path d="${d}" stroke="#748b79" stroke-width="24" fill="none"/>${r==='Junction'?'<path d="M0 27 H80" stroke="#748b79" stroke-width="22"/>':''}<path d="${d}" stroke="#dee6ce" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>${r==='Junction'?'<path d="M0 27 H28 M52 27 H80" stroke="#dee6ce" stroke-dasharray="5 4"/>':''}</svg>`}function render(){let {speed,weather,road,vehicle}=state;let d=path(road);$('sceneTitle').textContent=road==='Junction'?'Junction collision':road==='Curve'?'Curved road scenario':'Straight road scenario';$('weatherIcon').innerHTML=icon({Clear:'sun',Rain:'rain',Fog:'fog'}[weather]);$('stats').innerHTML=[[speed+' mph','Speed limit'],[weather,'Weather'],[vehicle,'Vehicle']].map(([a,b])=>`<div><strong>${a}</strong><small>${b}</small></div>`).join('');$('speedValue').textContent=speed+' mph';$('ticks').innerHTML=Array.from({length:26},(_,i)=>`<rect x="${12+i*11}" y="${i%5===0?10:25}" width="6" height="${i%5===0?35:20}" rx="2" fill="${i<=(speed-20)/2?'#b9d5a2':'#3b554a'}"/>`).join('')+[20,30,40,50,60,70].map((v,i)=>`<text x="${15+i*55}" y="64" text-anchor="middle" font-size="11" fill="#a2b8a8">${v}</text>`).join('');$('scene').innerHTML=`<defs><pattern id="grass" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1" fill="#52715b" opacity=".3"/></pattern></defs><rect width="340" height="200" fill="#365542"/><rect width="340" height="200" fill="url(#grass)"/>${[[20,25],[40,80],[24,160],[300,30],[315,95],[290,170],[58,185],[280,8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="#274736"/><circle cx="${x-3}" cy="${y-3}" r="7" fill="#426c4c"/>`).join('')}<path d="${d}" stroke="#8b9587" stroke-width="123" fill="none"/><path d="${d}" stroke="#343f40" stroke-width="111" fill="none"/>${road==='Junction'?'<path d="M-10 100 H350" stroke="#8b9587" stroke-width="83"/><path d="M-10 100 H350" stroke="#343f40" stroke-width="73"/><path d="M0 100 H108 M232 100 H340" stroke="#d4d2b0" stroke-width="2" stroke-dasharray="10 9"/>':''}<path d="${d}" stroke="#dad9bc" stroke-width="2" stroke-dasharray="12 11" fill="none"/><g transform="${road==='Curve'?'translate(200 118) rotate(20)':'translate(195 130)'}"><rect x="-16" y="-29" width="32" height="58" rx="9" fill="#152420" opacity=".5"/>${vehicle==='Motorcycle'?'<rect x="-6" y="-22" width="12" height="44" rx="5" fill="#d9bd70"/><rect x="-12" y="-9" width="24" height="5" rx="2" fill="#d9bd70"/><circle cy="3" r="6" fill="#1d2a25"/>':`<rect x="-12" y="${vehicle==='Truck'?-34:-25}" width="24" height="${vehicle==='Truck'?68:50}" rx="6" fill="#c6d6b4"/><rect x="-9" y="-16" width="18" height="12" rx="3" fill="#436258"/><rect x="-9" y="10" width="18" height="8" rx="2" fill="#436258"/><rect x="-10" y="-24" width="6" height="3" fill="#fff5ce"/><rect x="4" y="-24" width="6" height="3" fill="#fff5ce"/>`}</g><g transform="translate(145 38)"><rect x="-11" y="-23" width="22" height="46" rx="6" fill="#809aa4"/><rect x="-8" y="-14" width="16" height="10" rx="2" fill="#293b40"/><rect x="-8" y="10" width="16" height="7" rx="2" fill="#293b40"/></g>${weather==='Rain'?Array.from({length:35},(_,i)=>`<path d="M${i*79%340} ${i*47%200} l-5 13" stroke="#bbd8e2" stroke-width="1.2" opacity=".6"/>`).join(''):weather==='Fog'?'<rect width="340" height="200" fill="#e2ebe2" opacity=".32"/>':''}<circle cx="48" cy="52" r="23" fill="white" stroke="#bc4237" stroke-width="5"/><text x="48" y="59" fill="#192420" font-size="21" font-weight="bold" text-anchor="middle">${speed}</text><rect x="8" y="166" width="98" height="25" rx="6" fill="#142920"/><text x="57" y="182" fill="#d1e2c8" text-anchor="middle" font-size="10">SCENARIO VIEW</text>`;}
+function emit(action = 'change', page) {
+    const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+    if (action === 'predict') {
+        pending = id;
+        updateResult();
+    }
+    post('streamlit:setComponentValue', {dataType: 'json', value: {id, action, page, draft: state}});
+    if (action === 'change') updateResult();
+}
+
+function post(type, data = {}) {
+    window.parent.postMessage({isStreamlitMessage: true, type, ...data}, '*');
+}
+
+const weatherCodes = {Clear: '1.0', Rain: '2.0', Fog: '7.0'};
+const junctionCodes = {Straight: '0.0', Junction: '6.0', Curve: '0.0'};
+const advancedControls = [];
+let weatherLabels = new Map();
+
+function selectAdvanced(name, value) {
+    if (name === 'speed_limit') {
+        state.speed = Number(value);
+    } else {
+        state.advanced[name] = value;
+        if (name === 'weather_conditions') {
+            state.weather = {'2.0': 'Rain', '5.0': 'Rain', '7.0': 'Fog'}[value] ?? 'Clear';
+        }
+        if (name === 'junction_detail_historic' && value !== 'Missing') {
+            state.road = value === '0.0' ? (state.road === 'Curve' ? 'Curve' : 'Straight') : 'Junction';
+        }
+        if (name === 'has_motorcycle' || name === 'has_hgv') {
+            if (value) state.vehicle = name === 'has_motorcycle' ? 'Motorcycle' : 'Truck';
+            else if (state.vehicle === (name === 'has_motorcycle' ? 'Motorcycle' : 'Truck')) {
+                state.vehicle = state.advanced.has_motorcycle ? 'Motorcycle' : state.advanced.has_hgv ? 'Truck' : 'Car';
+            }
+        }
+    }
+    refreshControls();
+    emit();
+}
+
+function refreshControls() {
+    render();
+    const recordedWeather = state.advanced.weather_conditions;
+    const alternateWeather = recordedWeather && recordedWeather !== weatherCodes[state.weather];
+    if (alternateWeather) {
+        $('stats').children[1].querySelector('strong').textContent = weatherLabels.get(recordedWeather);
+    }
+    $('weatherIcon').hidden = alternateWeather && !['4.0', '5.0'].includes(recordedWeather);
+    for (const update of advancedControls) update();
+}
+
+function renderSpeed(group) {
+    group.innerHTML = '<div class="row"><span id="gaugeIcon"></span><h2>Speed limit</h2><strong id="speedValue"></strong></div>' +
+        '<svg id="ticks" viewBox="0 0 300 80" width="100%"></svg>' +
+        '<input id="speed" aria-label="Speed limit in mph" type="range" min="20" max="70" step="10"><hr>';
+    $('gaugeIcon').innerHTML = icon('gauge');
+    $('speed').oninput = event => {
+        state.speed = Number(event.target.value);
+        refreshControls();
+        updateResult();
+    };
+    $('speed').onchange = () => emit();
+    advancedControls.push(() => { $('speed').value = state.speed; });
+}
+
+Object.assign(icons,{
+check:'<path d="m4 12 5 5L20 6"/>',cross:'<path d="m6 6 12 12M18 6 6 18"/>',person:'<circle cx="12" cy="5" r="3"/><path d="M5 22v-5a7 7 0 0 1 14 0v5M12 12v10"/>',moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',lamp:'<path d="M5 22h14M12 22V4h6l3 5h-6l-3-5M16 12l-2 3m6-3 2 3"/>',snow:'<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',wind:'<path d="M2 8h14a3 3 0 1 0-3-3M2 12h19M2 16h12a3 3 0 1 1-3 3"/>',water:'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>',unknown:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 2m0 3h.01"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="m8 22 4-7 4 7M5 12l5-5 4 5 5 1M10 7l2 8"/>',bridge:'<path d="M2 19h20M4 19V9m16 10V9M2 9h20M6 9a6 6 0 0 1 12 0"/>',file:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>'});
+
+function diagram(label,kind){let d='M40 0V54',extra='';if(kind==='junction'){if(/roundabout/i.test(label)){d='M40 0V12 M40 42V54 M0 27H25 M55 27H80';extra='<circle cx="40" cy="27" r="15" stroke="#748b79" stroke-width="13" fill="none"/><circle cx="40" cy="27" r="15" stroke="#dee6ce" stroke-dasharray="4 4" fill="none"/>'}else if(/crossroads|arms|other/i.test(label))d+=' M0 27H80';else if(/T \/|private/i.test(label))d+=' M40 27H80';else if(/slip/i.test(label))d+=' M40 35L80 5'}else if(kind==='road'){if(/roundabout/i.test(label))return diagram(label,'junction');if(/dual/i.test(label))d='M25 0V54 M55 0V54';if(/slip/i.test(label))d='M15 54Q65 30 65 0'}else if(kind==='crossing'){if(/Footbridge/i.test(label))return icon('bridge');if(/None/i.test(label))return icon('cross');if(/Not recorded/i.test(label))return icon('unknown');extra=Array.from({length:6},(_,i)=>`<rect x="25" y="${17+i*4}" width="30" height="2" fill="#e2ebcd"/>`).join('')}
+if(/Not recorded/i.test(label))return icon('unknown');return `<svg class="road-mini" viewBox="0 0 80 54" aria-hidden="true"><path d="${d}" stroke="#748b79" stroke-width="19" fill="none"/><path d="${d}" stroke="#dee6ce" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>${extra}</svg>`}
+
+function selectionCards(name, options) {
+    const base = options.map(([value, label]) => ({value, label}));
+    if (name === 'junction_detail_historic') {
+        return [
+            ...Object.entries(junctionCodes).map(([road, value]) => ({value, label: road, road})),
+            ...base.filter(({value}) => !['0.0', '6.0'].includes(value)).map(card => ({...card, diagramKind: 'junction'}))
+        ];
+    }
+    if (name === 'weather_conditions') {
+        return [
+            ...Object.entries(weatherCodes).map(([label, value]) => ({
+                value, label, glyph: {Clear: 'sun', Rain: 'rain', Fog: 'fog'}[label]
+            })),
+            ...base.filter(({value}) => !Object.values(weatherCodes).includes(value)).map(card => ({
+                ...card, glyph: {'3.0': 'snow', '4.0': 'wind', '5.0': 'rain', '6.0': 'snow', '8.0': 'unknown', Missing: 'unknown'}[card.value]
+            }))
+        ];
+    }
+    const diagramKind = {road_type: 'road', pedestrian_crossing_physical_facilities_historic: 'crossing'}[name];
+    if (diagramKind) return base.map(card => ({...card, diagramKind}));
+
+    const categoryIcons = {
+        road_surface_conditions: {'1.0': 'sun', '2.0': 'water', '3.0': 'snow', '4.0': 'snow', '5.0': 'water'},
+        light_conditions: {'1.0': 'sun', '4.0': 'lamp', '5.0': 'moon', '6.0': 'moon'}
+    }[name];
+    if (categoryIcons) return base.map(card => ({...card, glyph: categoryIcons[card.value] ?? 'unknown'}));
+    if (name === 'n_vehicles') return base.map(card => ({...card, count: true}));
+
+    if (name === 'driver_details_unknown') {
+        return base.map(card => ({...card, glyph: card.value ? 'cross' : 'file'}));
+    }
+    const glyph = {has_motorcycle: 'bike', has_hgv: 'truck'}[name];
+    return base.map(card => ({...card, glyph: glyph && (card.value ? glyph : 'cross')}));
+}
+
+const fieldIcons = {
+    has_motorcycle: 'bike', driver_details_unknown: 'clipboard', junction_detail_historic: 'junction',
+    road_surface_conditions: 'surface', share_male: 'split', light_conditions: 'headlight',
+    youngest_driver: 'driver', road_type: 'carriageway', has_hgv: 'truck',
+    pedestrian_crossing_physical_facilities_historic: 'crossing', weather_conditions: 'sun',
+    n_vehicles: 'convoy'
+};
+
+function renderConfiguration(fields) {
+    const saved = state.advanced;
+    const legacy = Object.hasOwn(saved, 'oldest_driver');
+    state.advanced = {};
+    weatherLabels = new Map(fields.find(field => field.name === 'weather_conditions').options);
+    for (const {name, label, type, options, min, max, value} of fields) {
+        if (name !== 'speed_limit') {
+            const initial = {
+                weather_conditions: weatherCodes[state.weather],
+                junction_detail_historic: junctionCodes[state.road],
+                has_motorcycle: state.vehicle === 'Motorcycle',
+                has_hgv: state.vehicle === 'Truck'
+            }[name] ?? value;
+            const previous = saved[name];
+            const legacyVehicle = legacy && previous === false && initial === true &&
+                (name === 'has_motorcycle' || name === 'has_hgv');
+            state.advanced[name] = previous === '' || previous == null || legacyVehicle ? initial : previous;
+        }
+
+        const group = document.createElement('div');
+        group.className = 'feature';
+        $('controls').append(group);
+        if (name === 'speed_limit') {
+            renderSpeed(group);
+            continue;
+        }
+        const title = document.createElement('div');
+        title.id = 'label-' + name;
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-labelledby', title.id);
+        title.className = 'label row';
+        title.innerHTML = icon(fieldIcons[name]);
+        title.append(document.createTextNode(label));
+        group.append(title);
+        if (type === 'range') {
+            const row = document.createElement('div');
+            row.className = 'row';
+            const output = document.createElement('output');
+            output.className = 'meter';
+            const input = document.createElement('input');
+            input.type = 'range';
+            input.min = min;
+            input.max = max;
+            input.setAttribute('aria-label', label);
+            input.addEventListener('input', () => {
+                state.advanced[name] = input.valueAsNumber;
+                output.textContent = input.value + (name === 'share_male' ? '%' : ' years');
+                updateResult();
+            });
+            input.addEventListener('change', () => emit());
+            const endpoints = document.createElement('div');
+            endpoints.className = 'range-labels';
+            for (const limit of [min, max]) {
+                const caption = document.createElement('small');
+                caption.textContent = limit;
+                endpoints.append(caption);
+            }
+            row.append(title, output);
+            group.append(row, input, endpoints);
+            advancedControls.push(() => {
+                input.value = state.advanced[name];
+                output.textContent = input.value + (name === 'share_male' ? '%' : ' years');
+            });
+        } else {
+            const cards = document.createElement('div');
+            cards.className = 'grid';
+            for (const {value: option, label: text, glyph, road, diagramKind, count} of selectionCards(name, options)) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                const artwork = road ? mini(road) : diagramKind ? diagram(text, diagramKind) : glyph ? icon(glyph) : '';
+                if (count) {
+                    const number = document.createElement('span');
+                    number.className = 'meter';
+                    number.textContent = text;
+                    button.innerHTML = icon('car');
+                    button.firstElementChild.classList.add('count-icon');
+                    button.prepend(number);
+                } else {
+                    button.innerHTML = artwork;
+                    button.append(document.createTextNode(text));
+                }
+                button.addEventListener('click', () => {
+                    if (road) state.road = road;
+                    selectAdvanced(name, option);
+                });
+                cards.append(button);
+                advancedControls.push(() => {
+                    const selected = option === state.advanced[name] && (!road || road === state.road);
+                    button.setAttribute('aria-pressed', selected);
+                });
+            }
+            group.append(cards);
+        }
+    }
+}
+
+function updateResult() {
+    if (pending && (prediction?.request === pending || feedback?.request === pending)) pending = null;
+    $('predict').disabled = !ready || Boolean(pending);
+    $('controls').inert = Boolean(pending);
+    for (const button of $('demoPresets').children) button.disabled = !ready || Boolean(pending);
+    const current = prediction?.draft && ['speed', 'weather', 'road', 'vehicle'].every(
+        field => state[field] === prediction.draft[field]
+    ) && Object.entries(state.advanced).every(([field, value]) => value === prediction.draft.advanced[field]);
+
+    const note = pending ? 'Evaluating the scenario with the trained model…' :
+        feedback?.message || (prediction && !current ? 'Showing the last run. Run the prediction again to evaluate the current inputs.' : originalNote);
+    $('note').textContent = note;
+    $('result').hidden = active !== 'Simulator' || !prediction;
+    if (!prediction) return;
+
+    const title = document.createElement('h2');
+    title.textContent = prediction.label;
+    const stats = document.createElement('div');
+    stats.className = 'stats';
+    for (const [label, value] of [
+        ['Serious / Fatal probability', prediction.severe],
+        ['Slight probability', prediction.slight],
+        ['Decision threshold', prediction.threshold]
+    ]) {
+        const item = document.createElement('div');
+        const number = document.createElement('strong');
+        number.textContent = `${(value * 100).toFixed(1)}%`;
+        const caption = document.createElement('small');
+        caption.textContent = label;
+        item.append(number, caption);
+        stats.append(item);
+    }
+    $('result').replaceChildren(title, stats);
+}
+
+const originalNote = $('note').textContent;
+let active = 'Simulator';
+let ready = false;
+let pending = null;
+let prediction = null;
+let feedback = null;
+let presets = {};
+
+$('logo').innerHTML = icon('route');
+$('nav').innerHTML = [['Overview','home'],['Simulator','car']].map(
+    ([name, glyph]) => `<button aria-pressed="${name === active}" data-page="${name}">${icon(glyph)}${name}</button>`
+).join('');
+for (const button of $('nav').querySelectorAll('button')) {
+    button.onclick = () => {
+        if (ready && !pending && button.dataset.page !== active) emit('navigate', button.dataset.page);
+    };
+}
+$('predict').onclick = () => emit('predict');
+for (const button of $('demoPresets').children) {
+    button.onclick = () => {
+        const preset = presets[button.dataset.preset];
+        if (!ready || pending || !preset) return;
+        Object.assign(state, preset, {advanced: {...preset.advanced}});
+        refreshControls();
+        emit();
+    };
+}
+
+window.addEventListener('message', event => {
+    if (event.source !== window.parent || event.data?.type !== 'streamlit:render') return;
+    const args = event.data.args;
+    if (!ready) {
+        Object.assign(state, args.draft);
+        renderConfiguration(args.fields);
+        refreshControls();
+        ready = true;
+    }
+    presets = args.presets;
+    active = args.page;
+    prediction = args.result;
+    feedback = args.feedback;
+    $('status').textContent = '● ' + active;
+    for (const button of $('nav').querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', button.dataset.page === active);
+    }
+    $('workspace').hidden = active !== 'Simulator';
+    updatePreviewPosition();
+    updateResult();
+});
+
+// The iframe expands to its content, so the Streamlit page owns scrolling.
+let hostScroller;
+try {
+    hostScroller = window.frameElement?.closest('[data-testid="stMain"]');
+} catch {
+    // The two-column layout still works when the parent is cross-origin.
+}
+function updatePreviewPosition() {
+    const workspace = $('workspace');
+    const preview = $('previewColumn');
+    const scroller = hostScroller;
+    const frame = scroller && window.frameElement;
+    let offset = 0;
+    if (frame && !workspace.hidden && innerWidth > 900) {
+        const workspaceTop = frame.getBoundingClientRect().top + workspace.getBoundingClientRect().top;
+        const available = Math.max(0, workspace.offsetHeight - preview.offsetHeight);
+        offset = Math.min(available, Math.max(0, scroller.getBoundingClientRect().top + 18 - workspaceTop));
+    }
+    preview.style.setProperty('--preview-offset', offset + 'px');
+}
+hostScroller?.addEventListener('scroll', updatePreviewPosition, {passive: true});
+window.addEventListener('pagehide', () => hostScroller?.removeEventListener('scroll', updatePreviewPosition));
+function setHeight() {
+    updatePreviewPosition();
+    post('streamlit:setFrameHeight', {height: Math.ceil(document.querySelector('main').getBoundingClientRect().height)});
+}
+new ResizeObserver(setHeight).observe(document.querySelector('main'));
+post('streamlit:componentReady', {apiVersion: 1});
+</script></html>
