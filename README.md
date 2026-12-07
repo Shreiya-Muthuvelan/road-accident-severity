@@ -4,9 +4,15 @@ This project predicts the recorded severity of police-reported road collisions i
 
 The final experiment compares Logistic Regression, Random Forest, LightGBM, and XGBoost. It evaluates an unbalanced baseline, class weighting, SMOTENC, SMOTENC with class weighting, and ADASYN.
 
-## Interactive Simulator
+# Live Demo
 
-The project can be simulated using an interactive Streamlit app [here](https://road-accident-severity-jlsjijrkfjwhhkiyfjvnt5.streamlit.app/).
+Explore the deployed Road Accident Severity Prediction application built using Streamlit.
+
+**[Launch Live Application](https://road-accident-severity-jlsjijrkfjwhhkiyfjvnt5.streamlit.app/)**
+
+The application allows users to input road, environmental, vehicle, and driver-related details to predict whether a collision is likely to be classified as **Slight** or **Serious/Fatal**.
+
+The interactive dashboard provides an accessible interface to explore the trained machine learning model and generate predictions without running the project locally.
 
 ## Dataset
 
